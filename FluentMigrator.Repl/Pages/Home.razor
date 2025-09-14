@@ -35,6 +35,9 @@ using FluentMigrator;
 using FluentMigrator.Runner;
 using FluentMigrator.Runner.Conventions;
 using Microsoft.Extensions.DependencyInjection;
+using FluentMigrator.Repl.Contracts;
+using FluentMigrator.Repl.Services;
+using FluentMigrator.Runner.Processors.Postgres;
 
 namespace FluentMigratorSamples.Migrations;
 
@@ -72,10 +75,12 @@ public static class Program
         var serviceProvider = new ServiceCollection()
             .AddFluentMigratorCore()
             .ConfigureRunner(rb => rb
-                .AddSQLite()
+                .AddPostgres()
                 .WithGlobalConnectionString(connectionString)
                 .ScanIn(typeof(Program).Assembly).For.Migrations())
             .AddSingleton<IConventionSet>(new DefaultConventionSet("""", """"))
+            .AddScoped<IPGliteService, PGliteService>()
+            .AddScoped<PostgresDbFactory, PGliteDbFactory>()
             .BuildServiceProvider(false);
 
         // Execute migrations

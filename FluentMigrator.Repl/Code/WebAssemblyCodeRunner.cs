@@ -57,7 +57,10 @@ public class WebAssemblyCodeRunner : ICodeExecutor
             await GetMetadataReferenceAsync("FluentMigrator.Abstractions.wasm"),
             await GetMetadataReferenceAsync("FluentMigrator.Runner.Core.wasm"),
             await GetMetadataReferenceAsync("FluentMigrator.Runner.SQLite.wasm"),
+            await GetMetadataReferenceAsync("FluentMigrator.Runner.Postgres.wasm"),
             await GetMetadataReferenceAsync("FluentMigrator.wasm"),
+            
+            await GetMetadataReferenceAsync("FluentMigrator.Repl.wasm"),
         };
 
         stopwatch.Restart();
@@ -144,6 +147,8 @@ public class WebAssemblyCodeRunner : ICodeExecutor
             }
             
             _consoleOutputService.AddLog(exceptionMessage, ConsoleSeverity.Error);
+            
+            _consoleOutputService.AddLog((ex.InnerException ?? ex).StackTrace ?? string.Empty, ConsoleSeverity.Debug);
         }
     }
     
